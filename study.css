@@ -161,7 +161,8 @@ button:hover { background: #0d5c69; }
 .waza-navigation { justify-content: space-between; margin-top: 12px; }
 .waza-navigation button:disabled { opacity: .45; cursor: default; }
 
-.waza-search, .waza-search-results { margin-bottom: 16px; }
+.waza-search, .waza-jump { margin-bottom: 16px; }
+#waza-jump-help { margin: 6px 0 0; }
 
 #prompt, #answer { white-space: pre-line; }
 #written-panel { margin-bottom: 16px; }

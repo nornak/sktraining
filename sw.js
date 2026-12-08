@@ -1,4 +1,4 @@
-const CACHE = 'sktraining-offline-v9';
+const CACHE = 'sktraining-offline-v10';
 const ASSETS = [
   './',
   './index.html',
