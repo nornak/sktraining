@@ -42,9 +42,10 @@
         <div id="waza-hide-fields" class="actions"></div>
       </fieldset>
       <p id="waza-description" class="question-meta" hidden></p>
-      <div class="waza-search-results" id="waza-search-results" hidden>
-        <label for="waza-matches">検索結果</label>
-        <select id="waza-matches"></select>
+      <div class="waza-jump">
+        <label for="waza-jump">技へ直接移動</label>
+        <select id="waza-jump" aria-describedby="waza-jump-help"></select>
+        <p id="waza-jump-help" class="question-meta">技を選ぶと、その位置へ移動します。移動後も前後の技を順番に確認できます。</p>
       </div>
       <p id="waza-empty" role="status" hidden>この条件に該当する技はありません。</p>
       <article id="waza-card" class="card" aria-labelledby="waza-name">

@@ -16,7 +16,7 @@ const group = byId('group');
 const rank = byId('rank');
 const fields = byId('fields');
 const search = byId('search');
-const matches = byId('matches');
+const jump = byId('jump');
 const feedback = byId('feedback');
 const previous = byId('prev');
 const next = byId('next');
@@ -72,7 +72,7 @@ function renderCard(showAnswers = false) {
   if (!technique) return;
 
   const { name, group, rank, answers } = technique;
-  matches.value = String(index);
+  jump.value = String(index);
   byId('name').textContent = name;
   byId('position').textContent = `${group} · ${rank} · ${index + 1} / ${filtered.length}`;
   fields.replaceChildren();
@@ -124,13 +124,12 @@ function applyFilters() {
     (!rank.value || technique.rank === rank.value) &&
     (technique.searchName.includes(query) || technique.searchReading.includes(query)));
   index = 0;
-  byId('search-results').hidden = !query || !filtered.length;
-  matches.replaceChildren();
-  if (query) {
-    filtered.forEach(({ name, rank }, position) => {
-      matches.add(new Option(`${name} · ${rank}`, String(position)));
-    });
-  }
+  jump.replaceChildren();
+  jump.disabled = filtered.length === 0;
+  filtered.forEach(({ name, group, rank }, position) => {
+    jump.add(new Option(`${position + 1}. ${name} · ${group} · ${rank}`, String(position)));
+  });
+  if (!filtered.length) jump.add(new Option('該当する技がありません', ''));
   const description = byId('description');
   description.textContent = kenkeiDescriptions[group.value] ?? '';
   description.hidden = !group.value;
@@ -146,9 +145,8 @@ function navigate(offset) {
 }
 
 search.addEventListener('input', applyFilters);
-matches.addEventListener('change', () => {
-  index = Number(matches.value);
-  renderCard();
+jump.addEventListener('change', () => {
+  navigate(Number(jump.value) - index);
 });
 group.addEventListener('change', applyFilters);
 rank.addEventListener('change', applyFilters);
